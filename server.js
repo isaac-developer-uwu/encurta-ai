@@ -1,10 +1,11 @@
 const express = require('express');
 const { nanoid } = require('nanoid');
 const fs = require('fs');
+const cors = require('cors');
 
 const app = express();
 app.use(express.json());
-
+app.use(cors());
 const CAMINHO_BANCO = './db.json';
 
 if (!fs.existsSync(CAMINHO_BANCO)) {
